@@ -1,5 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
-
 public static class SeedData
 {
     public static void Initialize()
