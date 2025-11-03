@@ -39,7 +39,7 @@ public class BilletController : ControllerBase
         return billet;
     }
 
-    [HttpDelete("{id}")] // Répond aux requêtes HTTP DELETE sur "api/tache/{id}"
+    [HttpDelete("{id}")]
     public void SupprimerBillet(int id)
     {
         var db = new BlogContext();
