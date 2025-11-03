@@ -16,7 +16,7 @@ public class TagController : ControllerBase
     public Billet AjouterTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
-        var billet = db.Billets.Where(p => p.Id == billetId).First();
+        var billet = db.Billets.Include(b => b.Tags).Where(p => p.Id == billetId).First();
         var tag = new Tag { Texte = texteTag };
         billet.Tags.Add(tag);
         db.SaveChanges();
@@ -27,7 +27,7 @@ public class TagController : ControllerBase
     public Billet SupprimerTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
-        var billet = db.Billets.Where(p => p.Id == billetId).First();
+        var billet = db.Billets.Include(b => b.Tags).Where(p => p.Id == billetId).First();
         var tag = billet.Tags.Where(t => t.Texte == texteTag).First();
         billet.Tags.Remove(tag);
         db.SaveChanges();
