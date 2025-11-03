@@ -6,31 +6,31 @@ using Microsoft.EntityFrameworkCore;
 public class TagController : ControllerBase
 {
     [HttpGet]
-    public List<Tag> GetTags()
+    public List<Tag> RecupererTags()
     {
         var db = new BlogContext();
-        return db.Tags.Include(t => t.Posts).ToList();
+        return db.Tags.Include(t => t.Billets).ToList();
     }
 
-    [HttpPost("{postId}/{texteTag}")]
-    public Post AddTag(int postId, string texteTag)
+    [HttpPost("{billetId}/{texteTag}")]
+    public Billet AjouterTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
-        var post = db.Posts.Where(p => p.Id == postId).First();
+        var billet = db.Billets.Where(p => p.Id == billetId).First();
         var tag = new Tag { Texte = texteTag };
-        post.Tags.Add(tag);
+        billet.Tags.Add(tag);
         db.SaveChanges();
-        return post;
+        return billet;
     }
 
-    [HttpDelete("{postId}/{texteTag}")]
-    public Post RemoveTag(int postId, string texteTag)
+    [HttpDelete("{billetId}/{texteTag}")]
+    public Billet SupprimerTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
-        var post = db.Posts.Where(p => p.Id == postId).First();
-        var tag = post.Tags.Where(t => t.Texte == texteTag).First();
-        post.Tags.Remove(tag);
+        var billet = db.Billets.Where(p => p.Id == billetId).First();
+        var tag = billet.Tags.Where(t => t.Texte == texteTag).First();
+        billet.Tags.Remove(tag);
         db.SaveChanges();
-        return post;
+        return billet;
     }
 }

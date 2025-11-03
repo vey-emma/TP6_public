@@ -1,6 +1,6 @@
 @BlogService_HostAddress = http://localhost:5240
 
-GET {{BlogService_HostAddress}}/weatherforecast/
+GET {{BlogService_HostAddress}}/api/billet
 Accept: application/json
 
 ###

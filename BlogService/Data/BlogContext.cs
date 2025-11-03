@@ -4,7 +4,7 @@ public class BlogContext : DbContext
 {
     private const string DbPath = "data.sqlite";
 
-    public DbSet<Post> Posts { get; set; }
+    public DbSet<Billet> Billets { get; set; }
     public DbSet<Tag> Tags { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
