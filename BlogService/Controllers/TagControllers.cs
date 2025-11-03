@@ -12,7 +12,7 @@ public class TagController : ControllerBase
         return db.Tags.Include(t => t.Billets).ToList();
     }
 
-    [HttpPost("{billetId}/{texteTag}")]
+    [HttpPost("{billetId}")]
     public Billet AjouterTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
@@ -23,7 +23,7 @@ public class TagController : ControllerBase
         return billet;
     }
 
-    [HttpDelete("{billetId}/{texteTag}")]
+    [HttpDelete("{billetId}")]
     public Billet SupprimerTag(int billetId, string texteTag)
     {
         var db = new BlogContext();
