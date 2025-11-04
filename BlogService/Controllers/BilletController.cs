@@ -9,7 +9,8 @@ public class BilletController : ControllerBase
     public List<Billet> RecupererBillets()
     {
         var db = new BlogContext();
-        return db.Billets.Include(p => p.Tags).ToList();
+        var billets = db.Billets.Include(p => p.Tags).ToList();
+        return billets;
     }
 
     [HttpGet("{id}")]
